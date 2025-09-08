@@ -20,5 +20,5 @@ jobs:
         run: docker build -t test-api:latest .
       
       - name: Run Docker image
-        run: docker run -p 3001:3001 test-api
+        run: docker run -d -p 3001:3001 test-api
   
