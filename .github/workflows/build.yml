@@ -18,7 +18,10 @@ jobs:
 
       - name: Build Docker image
         run: docker build -t test-api:latest .
+
+      - name: Stop existing container
+        run: docker ps -q --filter "publish=3001" | xargs -r docker stop
       
       - name: Run Docker image
-        run: docker run -d --rm -p 3001:3001 test-api
+        run: docker run --rm -d -p 3001:3001 test-api
   
