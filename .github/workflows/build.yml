@@ -1,0 +1,21 @@
+name: Build, tag and deploy
+
+on:
+  push: 
+    branches:
+      - main
+
+
+jobs:
+  build-and-deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+
+      - name: Build Docker image
+        run: docker build -t test-api:latest .
+  
